@@ -1,0 +1,139 @@
+/* =========================
+   Global Reset & Layout
+========================= */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background-color: #434546;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* =========================
+   Animated Border Wrapper
+========================= */
+h1{color: antiquewhite;
+}
+.card{
+    position: relative;
+    padding: 4px;
+    border-radius: 14px;
+    border: 2px solid black;
+  
+}
+
+/* CSS Custom Property for animation */
+@property --angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* Border animation layers */
+.card::before,
+.card::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: conic-gradient(
+        from var(--angle),
+        transparent 70%,
+        #ff4545,
+        #006aff,
+        #ff0095,
+        #ff4545
+    );
+    animation: spin 4s linear infinite;
+    z-index: -1;
+}
+
+/* Glow effect */
+.card::before{
+    filter: blur(22px);
+    opacity: 0.6;
+}
+
+/* =========================
+   Calculator Container
+========================= */
+.calculator{
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================
+   Display
+========================= */
+#display{
+    width: 100%;
+    height: 60px;
+    margin-bottom: 20px;
+    font-size: 24px;
+    text-align: right;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+}
+
+/* =========================
+   Buttons
+========================= */
+.buttons{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button{
+    height: 50px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #e5e7eb;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+button:hover{
+    background-color: #000;
+    color: #fff;
+}
+
+button:active{
+    transform: scale(0.95);
+}
+
+/* =========================
+   Animation Keyframes
+========================= */
+@keyframes spin{
+    from{
+        --angle: 0deg;
+    }
+    to{
+        --angle: 360deg;
+    }
+}
+
+.title{
+    text-align: center;
+    margin-bottom: 15px;
+    color: antiquewhite;
+    letter-spacing: 2px;
+    font-size: 20px;
+}
